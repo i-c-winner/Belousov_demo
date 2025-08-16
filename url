@@ -1,0 +1,354 @@
+# This file was generated. Do not edit manually.
+
+schema {
+    query: RootQueryType
+    mutation: RootMutationType
+    subscription: RootSubscriptionType
+}
+
+interface Node {
+    "The ID of the object."
+    id: ID!
+}
+
+"Ответ на запрос о текущем пользователе"
+union CurrentUserResponse = CurrentUserError | CurrentUserSuccess
+
+"Ответ на логин"
+union LoginUserResponse = LoginUserError | LoginUserSuccess
+
+"Ответ на логаут"
+union LogoutUserResponse = LogoutUserError | LogoutUserSuccess
+
+"Ответ на запрос обновления токенов"
+union RefreshTokensResponse = RefreshTokensError | RefreshTokensSuccess
+
+"тип comment"
+type Comment {
+    body: String
+    id: ID
+    insertedAt: String
+    topicName: String
+}
+
+"Строка с данными для графика Superset-Connection"
+type Crow implements Node {
+    "Значение факт"
+    factValue: Float
+    "The ID of an object"
+    id: ID!
+    "Порядковый номер на временной шкале"
+    nTime: Int
+    "Значение план"
+    planValue: Float
+    "Статус ответного сообщения"
+    status: String
+    "Накопительная сумма факт"
+    sumFactValue: Float
+    "Накопительная сумма план"
+    sumPlanValue: Float
+    "Значение временной группировки mode_type"
+    time: String
+    "Значение тренда"
+    trendValue: Float
+}
+
+"Определение node_type для Connection"
+type CrowConnection {
+    edges: [CrowEdge]
+    pageInfo: PageInfo!
+}
+
+type CrowEdge {
+    cursor: String
+    node: Crow
+}
+
+"Текущий пользователь - ошибка"
+type CurrentUserError {
+    "Описание ошибки"
+    error: String
+    "Тип ошибки"
+    errorType: ErrorType
+}
+
+"Текущий пользователь - успешный"
+type CurrentUserSuccess {
+    "ID сессии в системе"
+    sessionId: String
+    "ID пользователя"
+    userId: Int
+    "Имя пользователя"
+    userName: String
+}
+
+"Ответ на логин - не удался"
+type LoginUserError {
+    "Описание ошибки"
+    error: String
+    "Тип ошибки"
+    errorType: ErrorType
+    "ID пользователя"
+    userId: Int
+}
+
+"Ответ на логин - успешный"
+type LoginUserSuccess {
+    "Access Token - доступа для запросов"
+    accessToken: String
+    "Refresh Token - для обновления Access Token"
+    refreshToken: String
+    "Id сессии в системе"
+    sessionId: String
+    "ID пользователя"
+    userId: Int
+}
+
+"Ответ логаут - не удался"
+type LogoutUserError {
+    "Описание ошибки"
+    error: String
+    "Тип ошибки"
+    errorType: ErrorType
+}
+
+"Ответ на логаут - успешный"
+type LogoutUserSuccess {
+    "ID сессии в системе"
+    sessionId: String
+    "ID пользователя"
+    userId: Int
+}
+
+"Строка с данными для графика Superset-List"
+type Lrow {
+    "Значение факт"
+    factValue: Float
+    "Порядковый номер на временной шкале"
+    nTime: Int
+    "Значение план"
+    planValue: Float
+    "Статус ответного сообщения"
+    status: String
+    "Накопительная сумма факт"
+    sumFactValue: Float
+    "Накопительная сумма план"
+    sumPlanValue: Float
+    "Значение временной группировки mode_type"
+    time: String
+    "Значение тренда"
+    trendValue: Float
+}
+
+type PageInfo {
+    "When paginating forwards, the cursor to continue."
+    endCursor: String
+    "When paginating forwards, are there more items?"
+    hasNextPage: Boolean!
+    "When paginating backwards, are there more items?"
+    hasPreviousPage: Boolean!
+    "When paginating backwards, the cursor to continue."
+    startCursor: String
+}
+
+"Панель"
+type Panel {
+    "Наименование панели (title панели)"
+    panelTitle: String
+    "Тип панели (обозначение)"
+    panelType: PanelType
+}
+
+"Данные для панели"
+type PanelData {
+    "Тип группировки по времени"
+    modeType: ModeType
+    "Тип панели (обозначение)"
+    panelType: PanelType
+    "Строки данных"
+    rows: [PanelRow]
+    "Список ID участков графика для группировки"
+    sectionIds: [Int]
+    "Надпись на значении"
+    valueLabels: ValueLabels
+}
+
+"Строка с данными в панели"
+type PanelRow {
+    "Значение факт"
+    factValue: Float
+    "Значение план"
+    planValue: Float
+    "Накопительная сумма факт"
+    sumFactValue: Float
+    "Накопительная сумма план"
+    sumPlanValue: Float
+    "Значение временной группировки mode_type"
+    time: String
+    "Значение тренда"
+    trendValue: Float
+}
+
+"Ответ на запрос get_panel_section_groups"
+type PanelSectionGroupsResponse {
+    "Тип панели (обозначение)"
+    panelType: PanelType
+    "Список групп"
+    sectionGroups: [SectionGroup]
+}
+
+"Обновление токенов - ошибка"
+type RefreshTokensError {
+    "Описание ошибки"
+    error: String
+    "Тип ошибки"
+    errorType: ErrorType
+}
+
+"Обновление токенов - успешно"
+type RefreshTokensSuccess {
+    "Новый Access Token"
+    accessToken: String
+    "Новый Refresh Token"
+    refreshToken: String
+    "ID сессии в системе"
+    sessionId: String
+    "ID пользователя"
+    userId: Int
+}
+
+"Подписка на comment"
+type RootMutationType {
+    "Логин пользователя"
+    loginUser(
+        "Время жизни Access Token, секунд"
+        exp: Int = 31536000, 
+        "Пароль пользователя"
+        password: String!, 
+        "ID пользователя"
+        userId: Int!
+    ): LoginUserResponse
+    "Логаут пользователя"
+    logoutUser: LogoutUserResponse
+    "Обновление токенов"
+    refreshTokens(
+        "Строка с Refresh Token"
+        refreshToken: String!
+    ): RefreshTokensResponse
+    submitComment(
+        "Тело сообщения"
+        content: String!, 
+        "Имя топика"
+        topicName: String!
+    ): Comment
+}
+
+type RootQueryType {
+    "Получение данных для графика Superset-Connection"
+    crows(
+        after: String, 
+        before: String, 
+        first: Int = 1000, 
+        last: Int, 
+        "Тип группировки по времени"
+        modeType: String!, 
+        "Тип панели (обозначение)"
+        panelType: String!, 
+        "Список ID участков графика для группировки в виде строки"
+        sectionIdsStr: String!
+    ): CrowConnection
+    "Получение версии бекенда 'x.y.z'"
+    getBackendVersion: String
+    "Получение текущего пользователя сессии"
+    getCurrentUser: CurrentUserResponse
+    "Получение данных для графика на панели"
+    getPanelData(
+        "Тип группировки по времени"
+        modeType: ModeType!, 
+        "Тип панели (обозначение)"
+        panelType: PanelType!, 
+        "Список ID участков графика для группировки"
+        sectionIds: [Int]!
+    ): PanelData
+    "Получение списка групп участков по каждой панели"
+    getPanelSectionGroups(
+        "Тип панели (обозначение)"
+        panelType: PanelType!
+    ): PanelSectionGroupsResponse
+    "Получение списка панелей"
+    getPanels: [Panel]
+    "Получение списка пользователей"
+    getUsers: [User]
+    "Получение данных для графика Superset-List"
+    lrows(
+        "Тип группировки по времени"
+        modeType: String!, 
+        "Тип панели (обозначение)"
+        panelType: String!, 
+        "Список ID участков графика для группировки в виде строки"
+        sectionIdsStr: String!
+    ): [Lrow!]!
+}
+
+type RootSubscriptionType {
+    commentAdded(
+        "Имя топика"
+        topicName: String!
+    ): Comment
+}
+
+"Группа участков"
+type SectionGroup {
+    "Наименование группы участков"
+    groupName: String
+    "Список ID участков для группировки"
+    sectionIds: [Int]
+}
+
+"Пользователь"
+type User {
+    "ID пользователя"
+    userId: Int
+    "Имя пользователя"
+    userName: String
+}
+
+"Русские наименования полей на панелях"
+type ValueLabels {
+    "Значение временной группировки mode_type"
+    factValue: String
+    "Имя поля plan_value/fact_value"
+    planValue: String
+    "Накопительная сумма факт"
+    sumFactValue: String
+    "Накопительная сумма план"
+    sumPlanValue: String
+    "Значение тренда"
+    trendValue: String
+}
+
+"Типы ошибок"
+enum ErrorType {
+    "Ошибка авторизации"
+    AUTH_FAILED
+    "Ошибка jwt токена"
+    JWT_ERROR
+}
+
+"Возможные значения типа группировки по времени"
+enum ModeType {
+    "Группировка по месяцам"
+    MONTHLY
+    "Группировка по неделям"
+    WEEKLY
+}
+
+"Типы панелей"
+enum PanelType {
+    "Общая эффективность оборудования"
+    COMPLEX_DATA
+    "Трудоемкость"
+    LABOR_DATA
+    "Продуктивность"
+    PRODUCTIVITY_DATA
+}

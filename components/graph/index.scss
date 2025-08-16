@@ -1,0 +1,42 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+#chart-container {
+  position: relative;
+  overflow: hidden;
+
+}
+#chart-container, .chart-container {
+  height: calc((100vh - 270px)/3);
+  overflow: initial;
+}
+
+.dashboard {
+  z-index: 10;
+}
+.text {
+  &_title {
+    padding-left: 25px;
+  }
+}
+.tooltip {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  &__row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+  }
+  &__marker-box {
+    display: flex;
+    margin-right: 15px;
+    align-items: center;
+  }
+  span {
+    margin-right: 10px!important;
+  }
+}

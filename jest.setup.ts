@@ -1,0 +1,1 @@
+import '@testing-library/jest-dom'; // <-- Вот так подключается @testing-library/jest-dom

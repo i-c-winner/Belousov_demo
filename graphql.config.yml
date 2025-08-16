@@ -1,0 +1,28 @@
+schema:
+  - url: https://dev.gpr.technocs.ru:4010/api/graphql
+    headers:
+      Authorization: Bearer YWRtaW46RzdiQjE3T2NDNQ== # Убедитесь, что это актуальный и действующий токен
+
+documents:
+  - './**/*.{graphql,js,ts,jsx,tsx}' # Это важно! Указывает, где искать GraphQL запросы.
+  - '!./node_modules/**' # Исключаем папку node_modules
+
+extensions:
+  endpoints:
+    default:
+      url: https://dev.gpr.technocs.ru:4010/api/graphql
+      headers:
+        Authorization: Bearer YWRtaWJsaW46RzdiQjE3T2NDNQ== # Убедитесь, что это актуальный и действующий токен
+
+projects:
+  default: # Определяем проект по умолчанию
+    schema: './schema.graphql' # Опционально: если вы хотите сохранять схему локально
+    documents:
+      - './**/*.{graphql,js,ts,jsx,tsx}'
+      - '!./node_modules/**'
+    extensions:
+      endpoints:
+        default:
+          url: https://dev.gpr.technocs.ru:4010/api/graphql
+          headers:
+            Authorization: Bearer YWRtaWJsaW46RzdiQjE3T2NDNQ== # Убедитесь, что это актуальный и действующий токен

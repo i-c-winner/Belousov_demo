@@ -1,0 +1,15 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  height: 60px;
+  align-items: center;
+  padding-left: 25px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+
+  .logo{
+    background-image: url("/images/png/Logo.png");
+    width:64px;
+    height: 60px;
+  }
+}
